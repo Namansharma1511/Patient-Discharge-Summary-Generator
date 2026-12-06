@@ -160,3 +160,85 @@ public:
         return "Surgical";
     }
 };
+// =====================================
+// DERIVED CLASS: MATERNITY SUMMARY
+// =====================================
+
+class MaternitySummary : public Summary {
+private:
+    string deliveryType;
+    string babyDetails;
+    string motherCondition;
+
+public:
+    MaternitySummary(int id, string name, int age,
+                     string diag, string delivery,
+                     string baby, string condition)
+        : Summary(id, name, age, diag) {
+
+        deliveryType = delivery;
+        babyDetails = baby;
+        motherCondition = condition;
+    }
+
+    void print(ostream &out) const override {
+        out << "\n========== MATERNITY SUMMARY ==========\n";
+
+        Summary::print(out);
+
+        out << "Delivery Type: " << deliveryType << endl;
+        out << "Baby Details: " << babyDetails << endl;
+        out << "Mother's Condition: " << motherCondition << endl;
+    }
+
+    string getType() const override {
+        return "Maternity";
+    }
+};
+// =====================================
+// DISCHARGE DESK CLASS
+// =====================================
+
+class DischargeDesk {
+public:
+
+    void process(Summary *patients[], int size) {
+
+        // Open file in append mode
+        ofstream file("summaries.txt", ios::app);
+
+        if (!file) {
+            cout << "Error opening summaries.txt!\n";
+            return;
+        }
+
+        cout << "\n========== DISCHARGE SUMMARIES ==========\n";
+
+        for (int i = 0; i < size; i++) {
+
+            // Runtime polymorphism
+            patients[i]->print(cout);
+
+            // Save summary in file
+            patients[i]->print(file);
+
+            file << "\n-----------------------------------\n";
+        }
+
+        file.close();
+
+        // Display today's discharge list
+        cout << "\n========== TODAY'S DISCHARGES ==========\n";
+
+        for (int i = 0; i < size; i++) {
+            cout << i + 1 << ". "
+                 << patients[i]->getName()
+                 << " | ID: " << patients[i]->getId()
+                 << " | Type: " << patients[i]->getType()
+                 << " | Date: " << patients[i]->getDate()
+                 << endl;
+        }
+
+        cout << "\nSummaries saved in summaries.txt\n";
+    }
+};
