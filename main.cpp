@@ -242,3 +242,62 @@ public:
         cout << "\nSummaries saved in summaries.txt\n";
     }
 };
+// =====================================
+// MAIN FUNCTION
+// =====================================
+
+int main() {
+
+    const int MAX = 100;
+
+    // Array of base class pointers
+    Summary *patients[MAX];
+
+    int count = 0;
+    int choice;
+
+    cout << "====================================\n";
+    cout << "  PATIENT DISCHARGE SUMMARY SYSTEM\n";
+    cout << "====================================\n";
+
+    while (count < MAX) {
+
+        cout << "\n1. Medical Discharge";
+        cout << "\n2. Surgical Discharge";
+        cout << "\n3. Maternity Discharge";
+        cout << "\n4. Finish and Generate Reports";
+
+        choice = readNumber("\nEnter your choice: ");
+
+        if (choice == 4) {
+            break;
+        }
+
+        if (choice < 1 || choice > 4) {
+            cout << "Invalid choice! Try again.\n";
+            continue;
+        }
+
+        cout << "\n----- ENTER PATIENT DETAILS -----\n";
+
+        int id = readNumber("Enter Patient ID: ");
+
+        string name = readText("Enter Patient Name: ");
+
+        int age = readNumber("Enter Age: ");
+
+        string diagnosis = readText("Enter Diagnosis: ");
+
+        // Create the appropriate derived object
+
+        if (choice == 1) {
+
+            string medication = readText("Enter Medication: ");
+            string advice = readText("Enter Medical Advice: ");
+
+            patients[count] = new MedicalSummary(
+                id, name, age, diagnosis,
+                medication, advice
+            );
+        }
+
