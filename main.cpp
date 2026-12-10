@@ -301,3 +301,52 @@ int main() {
             );
         }
 
+        else if (choice == 2) {
+
+            string procedure = readText("Enter Procedure: ");
+            string surgeon = readText("Enter Surgeon Name: ");
+            string advice = readText("Enter Post-operative Advice: ");
+
+            patients[count] = new SurgicalSummary(
+                id, name, age, diagnosis,
+                procedure, surgeon, advice
+            );
+        }
+
+        else if (choice == 3) {
+
+            string delivery = readText("Enter Delivery Type: ");
+            string baby = readText("Enter Baby Details: ");
+            string condition = readText("Enter Mother's Condition: ");
+
+            patients[count] = new MaternitySummary(
+                id, name, age, diagnosis,
+                delivery, baby, condition
+            );
+        }
+
+        count++;
+
+        cout << "\nPatient record added successfully!\n";
+    }
+
+    if (count > 0) {
+
+        DischargeDesk desk;
+
+        desk.process(patients, count);
+    }
+    else {
+        cout << "\nNo patient records entered.\n";
+    }
+
+    // Free dynamically allocated memory
+    for (int i = 0; i < count; i++) {
+        delete patients[i];
+    }
+
+    cout << "\nThank you for using the system!\n";
+
+    return 0;
+}
+
