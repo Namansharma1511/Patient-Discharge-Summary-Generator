@@ -2,7 +2,7 @@
 
 **Project ID:** P306\
 **Domain:** Hospital Management\
-**Language:** C++17\
+**Language:** C++
 **Application Type:** Console-based application
 
 ## 1. Project Overview
